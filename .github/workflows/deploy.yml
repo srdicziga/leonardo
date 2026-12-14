@@ -96,7 +96,7 @@ jobs:
             "https://${HOST_CLEAN}:2083/execute/VersionControl/update")
           echo "$UPDATE_RES"
 
-          echo "2/2: Zagon .cpanel.yml namestitve v nova.leonardo-house.com..."
+          echo "2/2: Zagon .cpanel.yml namestitve v leonardo-house.com (public_html)..."
           DEPLOY_RES=$(curl -fsS --get \
             -H "Authorization: cpanel ${CPANEL_USER}:${CPANEL_API_TOKEN}" \
             --data-urlencode "repository_root=${REPO_ROOT}" \

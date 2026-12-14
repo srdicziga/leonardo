@@ -30,6 +30,11 @@ import {
 import { ResilientImage } from './components/ResilientImage';
 import { AvailabilityBookingSection } from './components/AvailabilityBookingSection';
 import { LegalModals } from './components/LegalModals';
+import {
+  CookieConsentBanner,
+  CookieConsentChoice,
+  COOKIE_CONSENT_STORAGE_KEY,
+} from './components/CookieConsentBanner';
 import { OliveBranchScrollBg } from './components/OliveBranchScrollBg';
 import { AmenityAnimatedIcon } from './components/AmenityAnimatedIcon';
 import { FeatureAnimatedIcon } from './components/FeatureAnimatedIcon';
@@ -135,7 +140,7 @@ const UI_COPY = {
         num: '06.',
         title: 'Pokrito parkirišče in izhodišče za raziskovanje Istre',
         desc: 'Znotraj ograjenega posestva je na voljo brezplačno pokrito parkirišče v senci. V le nekaj minutah vožnje dosežete ribiško pristaniče v Novigradu, plaže z nepozabnimi sončnimi zahodi, vodni park Istralandia in srednjeveški Motovun.',
-        img: '/images/villa/car_parking_shade.jpg',
+        img: '/images/villa/car_parking.jpg',
         meta: 'Pokrito parkirišče · 2,5 km Novigrad · Bližina Istralandije in Motovuna',
       },
     ],
@@ -172,6 +177,7 @@ const UI_COPY = {
     footerLegalTitle: 'Pravne informacije',
     privacyPolicyBtn: 'Politika zasebnosti',
     cookiePolicyBtn: 'Spletni piškotki',
+    cookieSettingsBtn: 'Nastavitve piškotkov',
     backToTop: 'Na vrh strani',
   },
   en: {
@@ -243,7 +249,7 @@ const UI_COPY = {
         num: '06.',
         title: 'Covered Parking & Prime Novigrad Location',
         desc: 'Complimentary covered parking is provided inside the gated property. You are just 2.5 km from Novigrad’s charming fishing harbour and beaches, and minutes from Aquapark Istralandia and medieval Motovun.',
-        img: '/images/villa/car_parking_shade.jpg',
+        img: '/images/villa/car_parking.jpg',
         meta: 'Free Covered Parking · 2.5 km to Novigrad · Near Istralandia & Motovun',
       },
     ],
@@ -280,6 +286,7 @@ const UI_COPY = {
     footerLegalTitle: 'Legal Information',
     privacyPolicyBtn: 'Privacy Policy',
     cookiePolicyBtn: 'Cookie Policy',
+    cookieSettingsBtn: 'Cookie Settings',
     backToTop: 'Back to top',
   },
   de: {
@@ -351,7 +358,7 @@ const UI_COPY = {
         num: '06.',
         title: 'Überdachter Parkplatz & Nähe zu Novigrad',
         desc: 'Ein kostenloser überdachter Parkplatz befindet sich direkt auf dem Grundstück. In wenigen Minuten erreichen Sie den Fischerhafen von Novigrad, Strände, Istralandia und Motovun.',
-        img: '/images/villa/car_parking_shade.jpg',
+        img: '/images/villa/car_parking.jpg',
         meta: 'Überdachter Parkplatz · 2,5 km nach Novigrad',
       },
     ],
@@ -388,6 +395,7 @@ const UI_COPY = {
     footerLegalTitle: 'Rechtliches',
     privacyPolicyBtn: 'Datenschutzerklärung',
     cookiePolicyBtn: 'Cookie-Richtlinie',
+    cookieSettingsBtn: 'Cookie-Einstellungen',
     backToTop: 'Nach oben',
   },
   hr: {
@@ -459,7 +467,7 @@ const UI_COPY = {
         num: '06.',
         title: 'Natkriveni parking i blizina Novigrada',
         desc: 'Unutar ograđenog imanja osiguran je besplatan natkriveni parking. Udaljeni ste samo 2,5 km od centra Novigrada i plaža te nekoliko minuta vožnje od Istralandije i Motovuna.',
-        img: '/images/villa/car_parking_shade.jpg',
+        img: '/images/villa/car_parking.jpg',
         meta: 'Natkriveno parkiralište · 2,5 km do Novigrada',
       },
     ],
@@ -496,6 +504,7 @@ const UI_COPY = {
     footerLegalTitle: 'Pravne informacije',
     privacyPolicyBtn: 'Politika privatnosti',
     cookiePolicyBtn: 'Internetski kolačići',
+    cookieSettingsBtn: 'Postavke kolačića',
     backToTop: 'Na vrh stranice',
   },
 };
@@ -528,13 +537,23 @@ const FEATURE_GALLERIES: {
       },
     },
     {
-      img: '/images/villa/pool_evening.jpg',
-      title: { sl: 'Večerna osvetlitev', en: 'Evening Illumination', de: 'Abendbeleuchtung', hr: 'Večernja rasvjeta' },
+      img: '/images/villa/pool_illuminated.jpg',
+      title: { sl: 'Osvetljen bazen ponoči', en: 'Illuminated Pool at Night', de: 'Beleuchteter Pool bei Nacht', hr: 'Osvijetljeni bazen noću' },
       desc: {
-        sl: 'Romantično osvetljen bazen ob istrskem somraku.',
-        en: 'Illuminated poolside ambiance at Istrian dusk.',
-        de: 'Stimmungsvoll beleuchteter Pool am Abend.',
-        hr: 'Romantično osvijetljen bazen u istarski sumrak.',
+        sl: 'Čarobno nočno kopanje v turkizno osvetljenem bazenu pod zvezdami.',
+        en: 'Magical evening swims in the glowing turquoise pool under the stars.',
+        de: 'Magisches Abendschwimmen im türkis beleuchteten Pool unter Sternen.',
+        hr: 'Čarobno večernje kupanje u tirkizno osvijetljenom bazenu pod zvijezdama.',
+      },
+    },
+    {
+      img: '/images/villa/pool_evening.jpg',
+      title: { sl: 'Večerni somrak ob bazenu', en: 'Evening Dusk by the Pool', de: 'Abenddämmerung am Pool', hr: 'Večernji sumrak uz bazen' },
+      desc: {
+        sl: 'Romantično osvetljen bazen in pogled skozi oljke ob istrskem somraku.',
+        en: 'Illuminated poolside ambiance framed by olive trees at Istrian dusk.',
+        de: 'Stimmungsvoller Abendblick auf den Pool zwischen Olivenbäumen.',
+        hr: 'Romantičan pogled na osvijetljeni bazen kroz masline u sumrak.',
       },
     },
     {
@@ -773,7 +792,7 @@ const FEATURE_GALLERIES: {
   // 06. Pokrito parkirišče in bližina Novigrada
   [
     {
-      img: '/images/villa/car_parking_shade.jpg',
+      img: '/images/villa/car_parking.jpg',
       title: { sl: 'Pokrito parkirišče', en: 'Covered Parking', de: 'Überdachter Parkplatz', hr: 'Natkriveno parkiralište' },
       desc: {
         sl: 'Brezplačno senčno parkirišče znotraj ograjenega dvorišča.',
@@ -783,13 +802,13 @@ const FEATURE_GALLERIES: {
       },
     },
     {
-      img: '/images/villa/car_parking.jpg',
-      title: { sl: 'Varno dvorišče', en: 'Gated Driveway', de: 'Gesicherte Einfahrt', hr: 'Siguran prilaz' },
+      img: '/images/villa/street_entrance.jpg',
+      title: { sl: 'Vhod s ceste', en: 'Street Entrance', de: 'Straßenzufahrt', hr: 'Ulaz s ceste' },
       desc: {
-        sl: 'Enostaven dostop in dovolj prostora za več vozil.',
-        en: 'Easy gated access with space for multiple cars.',
-        de: 'Bequeme Zufahrt mit Platz für mehrere Fahrzeuge.',
-        hr: 'Jednostavan pristup s dovoljno mjesta za vozila.',
+        sl: 'Ograjen vhod s ceste z drsnimi vrati neposredno na pokrito parkirišče.',
+        en: 'Gated street entrance with direct access to the covered parking.',
+        de: 'Gesicherte Straßenzufahrt direkt zum überdachten Parkplatz.',
+        hr: 'Ograđeni ulaz s ceste s izravnim pristupom natkrivenom parkingu.',
       },
     },
     {
@@ -949,21 +968,21 @@ const ESTATE_PHOTOS: Array<{ src: string; alt: Record<Language, string> }> = [
 
 const HOUSE2_PHOTOS: Array<{ src: string; alt: Record<Language, string> }> = [
   {
+    src: '/images/villa/opt/small_house_desk.jpg',
+    alt: {
+      hr: 'Kutak sa stolom i ogledalom u manjoj kućici',
+      sl: 'Kotiček z mizo in ogledalom v manjši hiški',
+      en: 'Desk and mirror corner in the smaller house',
+      de: 'Schreibtisch- und Spiegelecke im kleinen Gästehaus',
+    },
+  },
+  {
     src: '/images/villa/opt/small_house.jpg',
     alt: {
       hr: 'Unutrašnjost manje kućice',
       sl: 'Notranjost manjše hiške',
       en: 'Interior of the smaller house',
       de: 'Innenbereich des kleinen Gästehauses',
-    },
-  },
-  {
-    src: '/images/villa/opt/small_house_bed.jpg',
-    alt: {
-      hr: 'Spavaća soba u manjoj kućici',
-      sl: 'Spalnica v manjši hiški',
-      en: 'Bedroom in the smaller house',
-      de: 'Schlafzimmer im kleinen Gästehaus',
     },
   },
   {
@@ -976,12 +995,12 @@ const HOUSE2_PHOTOS: Array<{ src: string; alt: Record<Language, string> }> = [
     },
   },
   {
-    src: '/images/villa/opt/terrace.jpg',
+    src: '/images/villa/opt/small_house_bed.jpg',
     alt: {
-      hr: 'Terasa i vrt uz manju kućicu',
-      sl: 'Terasa in vrt ob manjši hiški',
-      en: 'Terrace and garden beside the smaller house',
-      de: 'Terrasse & Garten beim kleinen Gästehaus',
+      hr: 'Spavaća soba i bračni krevet u manjoj kućici',
+      sl: 'Spalnica in zakonska postelja v manjši hiški',
+      en: 'Double bed in the smaller house',
+      de: 'Doppelbett im kleinen Gästehaus',
     },
   },
 ];
@@ -1137,6 +1156,23 @@ const AIRBNB_FEATURED_GALLERY: GalleryItem[] = [
     },
   },
   {
+    id: 'airbnb-pool-illuminated',
+    src: '/images/villa/pool_illuminated.jpg',
+    category: 'pool',
+    title: {
+      sl: 'Ponoči osvetljen bazen in nova terasa ob zvezdnem nebu',
+      en: 'Illuminated Pool at Night Beneath the Istrian Stars',
+      de: 'Beleuchteter Pool bei Nacht unter dem istrischen Sternenhimmel',
+      hr: 'Noću osvijetljeni bazen pod istarskim zvjezdanim nebom',
+    },
+    subtitle: {
+      sl: 'Podvodna LED osvetlitev bazena ter večerna atmosfera ob ležalnikih in terasi',
+      en: 'Underwater pool lighting paired with tranquil evening ambiance beside the loungers',
+      de: 'Unterwasserbeleuchtung am Pool und stimmungsvolle Abendatmosphäre auf den Liegen',
+      hr: 'Podvodna rasvjeta bazena i ugodan večernji ugođaj uz ležaljke i terasu',
+    },
+  },
+  {
     id: 'airbnb-pool-evening',
     src: '/images/villa/pool_evening.jpg',
     category: 'pool',
@@ -1147,10 +1183,10 @@ const AIRBNB_FEATURED_GALLERY: GalleryItem[] = [
       hr: 'Večernji pogled na osvijetljeni bazen kroz masline',
     },
     subtitle: {
-      sl: 'Čaroben istrski somrak ob visečem počivalniku in bazenu',
-      en: 'Golden Istrian dusk overlooking the hanging cocoon chair and pool',
-      de: 'Istrische Abenddämmerung am Hängesessel und beleuchteten Pool',
-      hr: 'Istarski sumrak uz viseću fotelju i osvijetljeni bazen',
+      sl: 'Čaroben istrski somrak ob oljkah, ležalnikih in bazenu',
+      en: 'Golden Istrian dusk overlooking the olive grove, loungers, and pool',
+      de: 'Istrische Abenddämmerung am Olivenhain, den Liegen und dem Pool',
+      hr: 'Istarski sumrak uz masline, ležaljke i bazen',
     },
   },
   {
@@ -1420,6 +1456,14 @@ export default function App() {
   const [legalModal, setLegalModal] = useState<'privacy' | 'cookies' | null>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false);
   const [showBackToTop, setShowBackToTop] = useState<boolean>(false);
+  const [showCookieBanner, setShowCookieBanner] = useState<boolean>(() => {
+    if (typeof window === 'undefined') return false;
+    try {
+      return !window.localStorage.getItem(COOKIE_CONSENT_STORAGE_KEY);
+    } catch {
+      return true;
+    }
+  });
   const heroRef = useRef<HTMLElement | null>(null);
   const featureSliderRef = useRef<HTMLDivElement | null>(null);
   const [featureCanScrollPrev, setFeatureCanScrollPrev] = useState<boolean>(false);
@@ -1758,6 +1802,15 @@ export default function App() {
     };
     window.addEventListener('resize', handleResize);
     return () => window.removeEventListener('resize', handleResize);
+  }, []);
+
+  const handleSelectCookieConsent = useCallback((choice: CookieConsentChoice) => {
+    try {
+      window.localStorage.setItem(COOKIE_CONSENT_STORAGE_KEY, choice);
+    } catch {
+      // Ignore storage failures in restricted contexts
+    }
+    setShowCookieBanner(false);
   }, []);
 
   // Keyboard navigation for Lightbox & Mobile Menu
@@ -3048,6 +3101,13 @@ export default function App() {
                 >
                   {copy.cookiePolicyBtn}
                 </button>
+                <button
+                  type="button"
+                  onClick={() => setShowCookieBanner(true)}
+                  className="hover:text-white transition-colors cursor-pointer"
+                >
+                  {copy.cookieSettingsBtn}
+                </button>
               </div>
             </div>
           </div>
@@ -3211,6 +3271,14 @@ export default function App() {
         <ArrowUp className="w-3.5 h-3.5 text-[#3A4F37] group-hover:text-[#FAF8F4] group-hover:-translate-y-0.5 transition-all duration-200 shrink-0" />
         <span>{copy.backToTop}</span>
       </button>
+
+      {/* MINIMALIST COOKIE CONSENT BANNER */}
+      <CookieConsentBanner
+        lang={lang}
+        isOpen={showCookieBanner && !lightboxItem}
+        onSelectConsent={handleSelectCookieConsent}
+        onOpenPolicy={() => setLegalModal('cookies')}
+      />
 
       {/* LEGAL MODALS (PRIVACY POLICY & COOKIES) */}
       <LegalModals activeModal={legalModal} onClose={() => setLegalModal(null)} />

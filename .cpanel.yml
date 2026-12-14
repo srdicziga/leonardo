@@ -3,6 +3,4 @@ deployment:
   tasks:
     - export DEPLOYPATH=/home/leonardohouse/public_html/
     - /bin/mkdir -p "$DEPLOYPATH"
-    - /bin/sh -c '[ ! -f "${DEPLOYPATH}runtime-config.js" ] || /bin/cp -f "${DEPLOYPATH}runtime-config.js" "${DEPLOYPATH}.runtime-config.bak"'
     - /bin/cp -Rf dist/. "$DEPLOYPATH"
-    - /bin/sh -c '[ ! -f "${DEPLOYPATH}.runtime-config.bak" ] || /bin/mv -f "${DEPLOYPATH}.runtime-config.bak" "${DEPLOYPATH}runtime-config.js"'
