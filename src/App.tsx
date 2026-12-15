@@ -40,35 +40,15 @@ import { AmenityAnimatedIcon } from './components/AmenityAnimatedIcon';
 import { FeatureAnimatedIcon } from './components/FeatureAnimatedIcon';
 import { CardHoverOliveBorder } from './components/CardHoverOliveBorder';
 
-const HERO_SLIDES = [
-  {
-    src: '/images/villa/Leonardo_house.jpeg',
-    caption: {
-      sl: 'Zasebno posestvo Leonardo House z ogrevanim bazenom v Bužiniji pri Novigradu',
-      en: 'Private Leonardo House estate with heated pool in Bužinija near Novigrad',
-      de: 'Privates Anwesen Leonardo House mit beheiztem Pool in Bužinija bei Novigrad',
-      hr: 'Privatno imanje Leonardo House s grijanim bazenom u Bužiniji kraj Novigrada',
-    },
+const HERO_IMAGE = {
+  src: '/images/villa/Leonardo_house.jpeg',
+  caption: {
+    sl: 'Zasebno posestvo Leonardo House z ogrevanim bazenom v Bužiniji pri Novigradu',
+    en: 'Private Leonardo House estate with heated pool in Bužinija near Novigrad',
+    de: 'Privates Anwesen Leonardo House mit beheiztem Pool in Bužinija bei Novigrad',
+    hr: 'Privatno imanje Leonardo House s grijanim bazenom u Bužiniji kraj Novigrada',
   },
-  {
-    src: '/images/villa/pool_wide_view.jpg',
-    caption: {
-      sl: 'Ogrevan zunanji bazen s sončno ploščadjo, ležalniki in zunanjo prho',
-      en: 'Heated outdoor swimming pool with sun loungers and outdoor shower',
-      de: 'Beheizter Außenpool mit Sonnenliegen und erfrischender Außendusche',
-      hr: 'Grijani vanjski bazen s ležaljkama i vanjskim tušem',
-    },
-  },
-  {
-    src: '/images/villa/pool_evening.jpg',
-    caption: {
-      sl: 'Mirni istrski večeri ob osvetljenem bazenu in pokriti terasi',
-      en: 'Tranquil Istrian evenings beside the illuminated pool and covered terrace',
-      de: 'Ruhige istrische Abende am beleuchteten Pool und der überdachten Terrasse',
-      hr: 'Mirne istarske večeri uz osvijetljeni bazen i natkrivenu terasu',
-    },
-  },
-];
+};
 
 const UI_COPY = {
   sl: {
@@ -1441,7 +1421,6 @@ type HouseTabKey = (typeof HOUSE_TAB_KEYS)[number];
 
 export default function App() {
   const [lang, setLang] = useState<Language>('hr');
-  const [heroSlideIdx, setHeroSlideIdx] = useState<number>(0);
   const [activeHouseTab, setActiveHouseTab] = useState<HouseTabKey>('house1');
   const [activeFeatureIdx, setActiveFeatureIdx] = useState<number>(0);
   const [mobileActiveFeatureIdx, setMobileActiveFeatureIdx] = useState<number | null>(0);
@@ -2004,12 +1983,12 @@ export default function App() {
           {/* Full-bleed background photograph */}
           <div className="absolute inset-0">
             <ResilientImage
-              src={HERO_SLIDES[heroSlideIdx].src}
-              alt={HERO_SLIDES[heroSlideIdx].caption[lang]}
+              src={HERO_IMAGE.src}
+              alt={HERO_IMAGE.caption[lang]}
               loading="eager"
               fetchPriority="high"
               containerClassName="w-full h-full"
-              className="w-full h-full object-cover object-[center_52%] brightness-[1.02] contrast-[1.04] saturate-[1.03] transition-all duration-300"
+              className="w-full h-full object-cover object-[center_52%] brightness-[1.02] contrast-[1.04] saturate-[1.03]"
             />
             {/* Subtle radial vignette for crisp white typography while keeping the villa & pool vivid */}
             <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/15 to-black/30 pointer-events-none" />
@@ -2072,30 +2051,6 @@ export default function App() {
             <p className="font-serif small-caps font-normal text-sm sm:text-base md:text-[17px] tracking-[0.18em] text-white/95 max-w-2xl leading-relaxed drop-shadow-[0_1px_12px_rgba(0,0,0,0.6)]">
               {copy.heroTitle}
             </p>
-          </div>
-
-          {/* Bottom Bar inside Fullscreen Hero: Slide Controls */}
-          <div className="relative z-10 w-full max-w-[1280px] mx-auto px-6 lg:px-10 pb-6 sm:pb-8 flex flex-wrap items-end justify-end gap-4">
-            <div className="flex items-center gap-2 shrink-0">
-              <button
-                type="button"
-                onClick={() =>
-                  setHeroSlideIdx((prev) => (prev - 1 + HERO_SLIDES.length) % HERO_SLIDES.length)
-                }
-                aria-label="Prejšnja fotografija"
-                className="p-2.5 rounded-lg bg-[#141C10]/65 hover:bg-[#141C10]/85 text-white border border-white/20 backdrop-blur-md transition-colors cursor-pointer shadow-lg"
-              >
-                <ChevronLeft className="w-4 h-4" />
-              </button>
-              <button
-                type="button"
-                onClick={() => setHeroSlideIdx((prev) => (prev + 1) % HERO_SLIDES.length)}
-                aria-label="Naslednja fotografija"
-                className="p-2.5 rounded-lg bg-[#141C10]/65 hover:bg-[#141C10]/85 text-white border border-white/20 backdrop-blur-md transition-colors cursor-pointer shadow-lg"
-              >
-                <ChevronRight className="w-4 h-4" />
-              </button>
-            </div>
           </div>
         </section>
 
