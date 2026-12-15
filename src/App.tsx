@@ -537,13 +537,13 @@ const FEATURE_GALLERIES: {
       },
     },
     {
-      img: '/images/villa/shower_by_the_pool.jpg',
-      title: { sl: 'Zunanji tuš', en: 'Outdoor Shower', de: 'Außendusche', hr: 'Vanjski tuš' },
+      img: '/images/villa/drinks_by_the_pool.jpg',
+      title: { sl: 'Osvežitev ob bazenu', en: 'Poolside Refreshments', de: 'Erfrischung am Pool', hr: 'Osvježenje uz bazen' },
       desc: {
-        sl: 'Osvežitev pod zunanjim tušem tik ob bazenu.',
-        en: 'Refreshing outdoor shower right beside the pool.',
-        de: 'Erfrischende Außendusche direkt neben dem Pool.',
-        hr: 'Osvježenje pod vanjskim tušem uz sam bazen.',
+        sl: 'Ohlajena pijača in sveže sadje za sproščene poletne trenutke ob vodi.',
+        en: 'Chilled drinks and fresh fruit for relaxed summer afternoons by the water.',
+        de: 'Gekühlte Getränke und frisches Obst für entspannte Stunden am Pool.',
+        hr: 'Ohlađeno piće i svježe voće za opuštene ljetne trenutke uz bazen.',
       },
     },
     {
@@ -630,16 +630,6 @@ const FEATURE_GALLERIES: {
         en: 'Traditional wood-fired grill for evening feasts.',
         de: 'Traditioneller Holzgrill für laue Sommerabende.',
         hr: 'Tradicionalni vanjski roštilj na drva.',
-      },
-    },
-    {
-      img: '/images/villa/terrace_table.jpg',
-      title: { sl: 'Prostor za druženje', en: 'Outdoor Dining', de: 'Essbereich im Freien', hr: 'Blagovaonica na otvorenom' },
-      desc: {
-        sl: 'Udoben kotiček za skupna kosila na svežem zraku.',
-        en: 'Welcoming spot for open-air family meals.',
-        de: 'Gemütlicher Platz für gemeinsame Mahlzeiten.',
-        hr: 'Ugodno mjesto za zajedničke obroke na otvorenom.',
       },
     },
     {
