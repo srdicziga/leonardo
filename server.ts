@@ -239,6 +239,30 @@ async function startServer() {
     }
   });
 
+  app.post('/api/send-inquiry', express.json({ limit: '32kb' }), (req, res) => {
+    const body = req.body as Record<string, unknown> | undefined;
+    if (!body) {
+      res.status(400).json({ ok: false, error: 'INVALID_PAYLOAD' });
+      return;
+    }
+    if (typeof body.honeypot === 'string' && body.honeypot.trim() !== '') {
+      res.json({ ok: true });
+      return;
+    }
+
+    const fullName = String(body.fullName ?? '').trim();
+    const email = String(body.email ?? '').trim();
+    const dateFrom = String(body.dateFrom ?? '').trim();
+    const dateTo = String(body.dateTo ?? '').trim();
+
+    if (!fullName || !email.includes('@') || !dateFrom || !dateTo || dateTo <= dateFrom) {
+      res.status(422).json({ ok: false, error: 'INVALID_FIELDS' });
+      return;
+    }
+
+    res.json({ ok: true, preview: true });
+  });
+
   if (!isProd) {
     const disableHmr = process.env.DISABLE_HMR === 'true';
     const vitePromise = createViteServer({

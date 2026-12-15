@@ -9,8 +9,9 @@ DirectoryIndex index.html index.htm
   RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
-  # Route /api/airbnb-calendar to the PHP endpoint on standard Apache/cPanel hosting
+  # Route /api/ endpoints to PHP scripts on standard Apache/cPanel hosting
   RewriteRule ^api/airbnb-calendar/?$ api/airbnb-calendar.php [L,QSA]
+  RewriteRule ^api/send-inquiry/?$ api/send-inquiry.php [L,QSA]
 
   # Do not rewrite existing files, directories, or /api/ routes
   RewriteCond %{REQUEST_FILENAME} -f [OR]

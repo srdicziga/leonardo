@@ -1,5 +1,5 @@
 import React, { useState, useMemo, useEffect, useCallback } from 'react';
-import { ChevronLeft, ChevronRight, Check, Mail, Phone, MapPin, MessageCircle, RefreshCw, ShieldCheck } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Check, Mail, Phone, MapPin, MessageCircle, RefreshCw, ShieldCheck, Loader2 } from 'lucide-react';
 import { CONTACT_INFO, Language } from '../data/villaData';
 import { AmenityAnimatedIcon } from './AmenityAnimatedIcon';
 import { LeonardoLocationMap } from './LeonardoLocationMap';
@@ -82,6 +82,8 @@ export const AvailabilityBookingSection: React.FC<AvailabilityBookingSectionProp
   const [securityInput, setSecurityInput] = useState<string>('');
   const [honeypot, setHoneypot] = useState<string>('');
   const [formError, setFormError] = useState<string>('');
+  const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
+  const [sendFailedFallback, setSendFailedFallback] = useState<boolean>(false);
   const [submitted, setSubmitted] = useState<boolean>(false);
 
   const refreshSecurityCode = useCallback(() => {
@@ -180,8 +182,9 @@ export const AvailabilityBookingSection: React.FC<AvailabilityBookingSectionProp
       gdprPrefix: 'Obvestilo GDPR: Z uporabo tega obrazca se strinjate in soglašate s hranjenjem vaših osebnih podatkov za namen odgovora na povpraševanje. Več v',
       gdprLink: 'Politiki zasebnosti',
       submitBtn: 'Pošlji povpraševanje',
+      submittingBtn: 'Pošiljanje povpraševanja …',
       thankYouTitle: 'Hvala za vaše povpraševanje!',
-      thankYouDesc: 'Odgovorili vam bomo v najkrajšem možnem času. Spodaj lahko povpraševanje neposredno pošljete tudi prek WhatsAppa ali e-pošte.',
+      thankYouDesc: 'Vaše sporočilo je bilo uspešno poslano na info@leonardo-house.com. Odgovorili vam bomo v najkrajšem možnem času.',
       sendWhatsappNow: 'Pošlji prek WhatsAppa',
       sendEmailNow: 'Odpri v e-poštnem odjemalcu',
       newInquiryBtn: 'Novo povpraševanje',
@@ -193,6 +196,7 @@ export const AvailabilityBookingSection: React.FC<AvailabilityBookingSectionProp
       errMissingFields: 'Prosimo, vnesite ime, veljaven e-naslov ter datuma prihoda in odhoda.',
       errGdpr: 'Prosimo, potrdite soglasje za obdelavo podatkov (GDPR).',
       errDateOrder: 'Datum odhoda mora biti po datumu prihoda.',
+      errSendFailed: 'Samodejno pošiljanje e-pošte trenutno ni uspelo. Povpraševanje lahko takoj pošljete prek spodnjega gumba (WhatsApp ali e-pošta).',
       securityTitle: 'Varnostno preverjanje (Nisem robot) *',
       securityPlaceholder: 'Prepišite šifro',
       securityVerified: 'Potrjeno — niste robot',
@@ -225,8 +229,9 @@ export const AvailabilityBookingSection: React.FC<AvailabilityBookingSectionProp
       gdprPrefix: 'GDPR Notice: By submitting this form you agree to the processing of your personal data to respond to your booking inquiry. Read more in our',
       gdprLink: 'Privacy Policy',
       submitBtn: 'Send Inquiry',
+      submittingBtn: 'Sending inquiry…',
       thankYouTitle: 'Thank you for your inquiry!',
-      thankYouDesc: 'We will get back to you as soon as possible. You can also send your inquiry directly via WhatsApp or email below.',
+      thankYouDesc: 'Your inquiry has been sent to info@leonardo-house.com. We will get back to you as soon as possible.',
       sendWhatsappNow: 'Send via WhatsApp',
       sendEmailNow: 'Open in Email Client',
       newInquiryBtn: 'Back to Form',
@@ -238,6 +243,7 @@ export const AvailabilityBookingSection: React.FC<AvailabilityBookingSectionProp
       errMissingFields: 'Please enter your name, a valid email address, and check-in/check-out dates.',
       errGdpr: 'Please accept the privacy notice to submit your inquiry.',
       errDateOrder: 'Check-out date must be after the check-in date.',
+      errSendFailed: 'Automatic email delivery failed. Please send your inquiry directly using WhatsApp or your email app below.',
       securityTitle: 'Security Check (I am not a robot) *',
       securityPlaceholder: 'Enter code',
       securityVerified: 'Verified — not a robot',
@@ -270,8 +276,9 @@ export const AvailabilityBookingSection: React.FC<AvailabilityBookingSectionProp
       gdprPrefix: 'DSGVO-Hinweis: Mit dem Absenden stimmen Sie der Verarbeitung Ihrer Angaben zur Beantwortung Ihrer Anfrage zu. Details in der',
       gdprLink: 'Datenschutzerklärung',
       submitBtn: 'Anfrage senden',
+      submittingBtn: 'Anfrage wird gesendet…',
       thankYouTitle: 'Vielen Dank für Ihre Anfrage!',
-      thankYouDesc: 'Wir melden uns schnellstmöglich bei Ihnen. Sie können Ihre Anfrage auch direkt per WhatsApp oder E-Mail senden.',
+      thankYouDesc: 'Ihre Anfrage wurde erfolgreich an info@leonardo-house.com gesendet. Wir melden uns schnellstmöglich bei Ihnen.',
       sendWhatsappNow: 'Per WhatsApp senden',
       sendEmailNow: 'Im E-Mail-Programm öffnen',
       newInquiryBtn: 'Neue Anfrage',
@@ -283,6 +290,7 @@ export const AvailabilityBookingSection: React.FC<AvailabilityBookingSectionProp
       errMissingFields: 'Bitte geben Sie Ihren Namen, eine gültige E-Mail-Adresse sowie An- und Abreisedatum ein.',
       errGdpr: 'Bitte bestätigen Sie den Datenschutzhinweis.',
       errDateOrder: 'Das Abreisedatum muss nach dem Anreisedatum liegen.',
+      errSendFailed: 'Der automatische E-Mail-Versand ist derzeit fehlgeschlagen. Sie können Ihre Anfrage unten direkt per WhatsApp oder E-Mail senden.',
       securityTitle: 'Sicherheitsprüfung (Ich bin kein Roboter) *',
       securityPlaceholder: 'Code eingeben',
       securityVerified: 'Bestätigt — kein Roboter',
@@ -315,8 +323,9 @@ export const AvailabilityBookingSection: React.FC<AvailabilityBookingSectionProp
       gdprPrefix: 'GDPR obavijest: Korištenjem ovog obrasca slažete se s obradom osobnih podataka u svrhu odgovora na upit. Više u',
       gdprLink: 'Politici privatnosti',
       submitBtn: 'Pošalji upit',
+      submittingBtn: 'Slanje upita…',
       thankYouTitle: 'Hvala na vašem upitu!',
-      thankYouDesc: 'Odgovorit ćemo vam u najkraćem mogućem roku. Upit možete poslati i izravno putem WhatsAppa ili e-maila.',
+      thankYouDesc: 'Vaš je upit uspješno poslan na info@leonardo-house.com. Odgovorit ćemo vam u najkraćem mogućem roku.',
       sendWhatsappNow: 'Pošalji putem WhatsAppa',
       sendEmailNow: 'Otvori u e-mail klijentu',
       newInquiryBtn: 'Novi upit',
@@ -328,6 +337,7 @@ export const AvailabilityBookingSection: React.FC<AvailabilityBookingSectionProp
       errMissingFields: 'Molimo unesite ime, ispravnu e-mail adresu te datume dolaska i odlaska.',
       errGdpr: 'Molimo potvrdite privolu za obradu podataka.',
       errDateOrder: 'Datum odlaska mora biti nakon datuma dolaska.',
+      errSendFailed: 'Automatsko slanje e-maila trenutno nije uspjelo. Upit možete odmah poslati putem WhatsAppa ili e-mail klijenta ispod.',
       securityTitle: 'Sigurnosna provjera (Nisam robot) *',
       securityPlaceholder: 'Prepišite kod',
       securityVerified: 'Potvrđeno — niste robot',
@@ -376,9 +386,11 @@ export const AvailabilityBookingSection: React.FC<AvailabilityBookingSectionProp
     return [m1, m2];
   }, [baseMonth]);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (isSubmitting) return;
     setFormError('');
+    setSendFailedFallback(false);
 
     // Honeypot anti-bot trap
     if (honeypot.trim() !== '') {
@@ -403,7 +415,42 @@ export const AvailabilityBookingSection: React.FC<AvailabilityBookingSectionProp
       return;
     }
 
-    setSubmitted(true);
+    setIsSubmitting(true);
+    try {
+      const response = await fetch('/api/send-inquiry', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          dateFrom,
+          dateTo,
+          nightsCount,
+          persons,
+          fullName: fullName.trim(),
+          email: email.trim(),
+          phone: phone.trim(),
+          comment: comment.trim(),
+          lang,
+          honeypot,
+        }),
+      });
+
+      const data = await response.json().catch(() => null);
+      if (!response.ok || !data?.ok) {
+        setFormError(labels.errSendFailed);
+        setSendFailedFallback(true);
+        return;
+      }
+
+      setSubmitted(true);
+    } catch {
+      setFormError(labels.errSendFailed);
+      setSendFailedFallback(true);
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const inquirySummaryText = encodeURIComponent(
@@ -945,16 +992,38 @@ export const AvailabilityBookingSection: React.FC<AvailabilityBookingSectionProp
                 </label>
 
                 {formError && (
-                  <div className="p-3 rounded-lg bg-[#FDF2F0] border border-[#E6B8B0] text-xs text-[#8C2D19]">
-                    {formError}
+                  <div className="p-3 rounded-lg bg-[#FDF2F0] border border-[#E6B8B0] text-xs text-[#8C2D19] space-y-2.5">
+                    <div>{formError}</div>
+                    {sendFailedFallback && (
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
+                        <a
+                          href={`https://wa.me/38631751297?text=${inquirySummaryText}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="py-2 px-3 rounded-lg bg-[#3A4F37] hover:bg-[#2E402B] text-[#FAF8F4] text-xs font-medium flex items-center justify-center gap-1.5 transition-colors"
+                        >
+                          <MessageCircle className="w-3.5 h-3.5" />
+                          <span>{labels.sendWhatsappNow}</span>
+                        </a>
+                        <a
+                          href={`mailto:${CONTACT_INFO.email}?subject=${encodeURIComponent(`Povpraševanje Leonardo House (${dateFrom} – ${dateTo})`)}&body=${inquirySummaryText}`}
+                          className="py-2 px-3 rounded-lg border border-[#CFC7B8] bg-white hover:bg-[#EFECE4] text-[#1E251F] text-xs font-medium flex items-center justify-center gap-1.5 transition-colors"
+                        >
+                          <Mail className="w-3.5 h-3.5" />
+                          <span>{labels.sendEmailNow}</span>
+                        </a>
+                      </div>
+                    )}
                   </div>
                 )}
 
                 <button
                   type="submit"
-                  className="w-full py-3 px-5 rounded-lg bg-[#3A4F37] hover:bg-[#2E402B] text-[#FAF8F4] text-sm font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                  disabled={isSubmitting}
+                  className="w-full py-3 px-5 rounded-lg bg-[#3A4F37] hover:bg-[#2E402B] disabled:opacity-70 disabled:cursor-wait text-[#FAF8F4] text-sm font-medium transition-colors inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0 cursor-pointer"
                 >
-                  {labels.submitBtn}
+                  {isSubmitting && <Loader2 className="w-4 h-4 animate-spin shrink-0" />}
+                  <span>{isSubmitting ? labels.submittingBtn : labels.submitBtn}</span>
                 </button>
               </form>
             ) : (
