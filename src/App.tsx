@@ -1409,8 +1409,45 @@ function MobileEstateUnitCard({
 const HOUSE_TAB_KEYS = ['house1', 'house2', 'estate'] as const;
 type HouseTabKey = (typeof HOUSE_TAB_KEYS)[number];
 
+const SEO_META: Record<
+  Language,
+  { title: string; description: string; ogLocale: string }
+> = {
+  hr: {
+    title: 'Leonardo House Novigrad — Vila s grijanim bazenom u Istri',
+    description:
+      'Privatna vila s dvije kućice, grijanim bazenom i maslinikom u Bužiniji, 2,5 km od Novigrada i mora. Za do 6 gostiju — pošaljite upit direktno bez provizije.',
+    ogLocale: 'hr_HR',
+  },
+  sl: {
+    title: 'Leonardo House Novigrad — Vila z ogrevanim bazenom v Istri',
+    description:
+      'Zasebna vila z dvema hiškama, ogrevanim bazenom in oljčnim nasadom v Bužiniji, 2,5 km od Novigrada in morja. Do 6 gostov — neposredna rezervacija brez provizije.',
+    ogLocale: 'sl_SI',
+  },
+  en: {
+    title: 'Leonardo House Novigrad — Private Villa with Heated Pool',
+    description:
+      'Private two-house Istrian villa with heated swimming pool and olive grove in Bužinija, 2.5 km from Novigrad and the sea. Sleeps up to 6 — book direct.',
+    ogLocale: 'en_US',
+  },
+  de: {
+    title: 'Leonardo House Novigrad — Villa mit beheiztem Pool Istrien',
+    description:
+      'Privates Ferienanwesen mit zwei Häusern, beheiztem Pool und Olivenhain in Bužinija, 2,5 km von Novigrad und dem Meer. Für bis zu 6 Gäste direkt buchen.',
+    ogLocale: 'de_DE',
+  },
+};
+
 export default function App() {
-  const [lang, setLang] = useState<Language>('hr');
+  const [lang, setLang] = useState<Language>(() => {
+    if (typeof window === 'undefined') return 'hr';
+    const param = new URLSearchParams(window.location.search).get('lang')?.toLowerCase();
+    if (param === 'sl' || param === 'en' || param === 'de' || param === 'hr') {
+      return param;
+    }
+    return 'hr';
+  });
   const [activeHouseTab, setActiveHouseTab] = useState<HouseTabKey>('house1');
   const [activeFeatureIdx, setActiveFeatureIdx] = useState<number>(0);
   const [mobileActiveFeatureIdx, setMobileActiveFeatureIdx] = useState<number | null>(0);
@@ -1747,9 +1784,23 @@ export default function App() {
     []
   );
 
-  // Sync <html lang="..."> attribute with active language
+  // Sync <html lang="...">, <title>, and localized SEO/OpenGraph metadata
   useEffect(() => {
     document.documentElement.lang = lang;
+    const meta = SEO_META[lang];
+    document.title = meta.title;
+
+    const setMeta = (selector: string, content: string) => {
+      const el = document.querySelector<HTMLMetaElement>(selector);
+      if (el) el.setAttribute('content', content);
+    };
+
+    setMeta('meta[name="description"]', meta.description);
+    setMeta('meta[property="og:title"]', meta.title);
+    setMeta('meta[property="og:description"]', meta.description);
+    setMeta('meta[property="og:locale"]', meta.ogLocale);
+    setMeta('meta[name="twitter:title"]', meta.title);
+    setMeta('meta[name="twitter:description"]', meta.description);
   }, [lang]);
 
   // Show Back-to-Top button after scrolling past the hero header
