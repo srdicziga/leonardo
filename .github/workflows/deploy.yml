@@ -30,7 +30,17 @@ jobs:
           node-version: '22'
 
       - name: Install dependencies
-        run: npm install --no-audit --no-fund --legacy-peer-deps
+        run: |
+          for attempt in 1 2 3; do
+            if npm install --no-audit --no-fund --legacy-peer-deps --fetch-retries=5 --fetch-retry-mintimeout=5000; then
+              exit 0
+            fi
+            echo "npm install poskus $attempt ni uspel (začasna napaka npm registra)."
+            if [ "$attempt" -lt 3 ]; then
+              sleep 10
+            fi
+          done
+          exit 1
 
       - name: Build production dist
         env:
